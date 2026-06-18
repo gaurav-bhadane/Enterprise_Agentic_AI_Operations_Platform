@@ -1,18 +1,32 @@
+from vector_store.search import search_incident
+
+
 def rca_agent(state):
-    error = state["error_message"]
-    if "memory" in error.lower():
-        state["root_cause"] = "Driver Memory Exhaustion"
-        state["confidence"] = 0.95
 
-    elif "permission" in error.lower():
-        state["root_cause"] = "Permission Issue"
-        state["confidence"] = 0.90
+    error_message = state["error_message"]
 
-    else:
-        state["root_cause"] = "Unknown Failure"
-        state["confidence"] = 0.60
+    incident = search_incident(
+        error_message
+    )
+
+    state["root_cause"] = \
+        incident["root_cause"]
+
+    state["confidence"] = 0.90
+
+    state["healing_action"] = \
+        incident["action"]
+
+    print()
+
+    print("[RCA Agent]")
 
     print(
-        f"[RCA Agent] Root Cause: {state['root_cause']}"
+        f"Root Cause: {state['root_cause']}"
     )
+
+    print(
+        f"Suggested Action: {state['healing_action']}"
+    )
+
     return state

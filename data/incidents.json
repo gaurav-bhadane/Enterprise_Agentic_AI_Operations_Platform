@@ -1,0 +1,42 @@
+[
+    {
+        "error": "Driver Memory Error",
+        "root_cause": "Driver Memory Exhaustion",
+        "action": "Retry Workflow"
+    },
+    {
+        "error": "Executor Out Of Memory",
+        "root_cause": "Executor Memory Exhaustion",
+        "action": "Increase Executor Memory"
+    },
+    {
+        "error": "Permission Denied",
+        "root_cause": "IAM Permission Issue",
+        "action": "Validate IAM Policies"
+    },
+    {
+        "error": "Schema Mismatch",
+        "root_cause": "Schema Evolution Failure",
+        "action": "Update Target Schema"
+    },
+    {
+        "error": "S3 Slow Down",
+        "root_cause": "S3 Request Throttling",
+        "action": "Reduce Parallel Requests"
+    },
+    {
+        "error": "Table Not Found",
+        "root_cause": "Missing Delta Table",
+        "action": "Recreate Table"
+    },
+    {
+        "error": "Cluster Terminated",
+        "root_cause": "Cluster Failure",
+        "action": "Restart Cluster"
+    },
+    {
+        "error": "Kafka Connection Failed",
+        "root_cause": "Kafka Connectivity Issue",
+        "action": "Validate Broker Connectivity"
+    }
+]

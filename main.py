@@ -4,12 +4,18 @@ incident = {
 
     "job_id": "JOB001",
 
-    "job_name": "sales_ingestion_pipeline",
+    "job_name": "sales_pipeline",
 
     "status": "FAILED",
 
-    "error_message": "Driver Memory Error"
+    "error_message":
+        "Schema mismatch detected"
 
 }
 
 graph.invoke(incident)
+
+
+"""
+Sample Incident Error Message: ["Executor Out Of Memory","Permission denied while accessing S3","Schema mismatch detected"]
+"""
