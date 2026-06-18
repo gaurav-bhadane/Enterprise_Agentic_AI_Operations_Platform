@@ -1,317 +1,340 @@
 # Enterprise Agentic AI Operations Platform
 
+![Python](https://img.shields.io/badge/Python-3.11-blue)
+![LangGraph](https://img.shields.io/badge/LangGraph-AgenticAI-green)
+![FAISS](https://img.shields.io/badge/FAISS-VectorSearch-orange)
+![SQLite](https://img.shields.io/badge/SQLite-PersistentMemory-blue)
+![License](https://img.shields.io/badge/License-MIT-red)
+
 ## Overview
 
-Enterprise Agentic AI Operations Platform is a production-grade multi-agent system designed to autonomously monitor, diagnose, validate, and remediate failures across enterprise data engineering ecosystems.
+Enterprise Agentic AI Operations Platform is a production-inspired multi-agent system designed to autonomously monitor, diagnose, retrieve, validate, and remediate failures across enterprise data engineering ecosystems.
 
-The platform combines Agentic AI, Data Engineering, LLM-powered Root Cause Analysis (RCA), Data Quality Monitoring, and Self-Healing Automation to reduce operational overhead and improve pipeline reliability.
+The platform combines Agentic AI principles, Semantic Incident Retrieval, Vector Search, Persistent Memory, and Workflow Orchestration to reduce operational effort and improve pipeline reliability.
 
-Built using LangGraph, Databricks, Delta Lake, Vector Search, FastAPI, and OpenAI-compatible LLMs, the platform continuously analyzes workflow executions, identifies failures, performs root-cause investigations, validates data quality rules, and executes automated remediation actions without human intervention.
+Built using LangGraph, FAISS, Sentence Transformers, SQLite, and Python, the platform continuously analyzes workflow failures, retrieves similar historical incidents using semantic search, performs root-cause analysis, recommends remediation actions, validates data quality, and stores incident intelligence for future learning.
 
 ---
 
-# Business Problem
+# Problem Statement
 
-Modern enterprises operate hundreds of data pipelines daily.
+Modern organizations operate hundreds of data pipelines daily.
 
 Common operational challenges include:
 
-- ETL Pipeline Failures
-- SLA Violations
-- Schema Drift
-- Data Quality Issues
-- Infrastructure Bottlenecks
-- Cloud Resource Constraints
-- Dependency Failures
-- Orchestration Failures
-- Manual Root Cause Analysis
-- Delayed Incident Resolution
+* ETL Pipeline Failures
+* Data Quality Failures
+* Schema Evolution Issues
+* Permission Errors
+* Cluster Failures
+* Infrastructure Bottlenecks
+* SLA Breaches
+* Manual Root Cause Analysis
+* Repetitive Incident Investigation
+* Operational Overhead
 
-Traditionally, data engineers spend significant time investigating failures, validating datasets, and manually executing recovery actions.
+Typically, engineers manually investigate logs, identify causes, execute recovery actions, and document incidents.
 
-This platform automates the entire operational lifecycle through intelligent AI agents.
+This platform automates the incident lifecycle through intelligent multi-agent workflows.
 
 ---
 
-# Key Objectives
+# Key Features
 
-### Autonomous Operations
+### Multi-Agent Workflow Orchestration
 
-Reduce manual intervention in pipeline monitoring and incident management.
+* Monitoring Agent
+* RCA Agent
+* DQ Agent
+* Healing Agent
+* Notification Agent
 
-### Intelligent Failure Diagnosis
+### Semantic Incident Retrieval
 
-Identify root causes using workflow metadata, logs, historical incidents, and LLM reasoning.
+* Sentence Transformer Embeddings
+* FAISS Vector Search
+* Similar Incident Discovery
+* Retrieval-Augmented RCA
 
-### Data Quality Assurance
+### Persistent Incident Memory
 
-Validate datasets using configurable quality rules.
+* SQLite-based Incident Repository
+* Historical Incident Storage
+* Future Retrieval Support
 
-### Self-Healing Automation
+### Autonomous Remediation Recommendations
 
-Execute predefined remediation strategies automatically.
+* Incident Classification
+* Root Cause Identification
+* Resolution Recommendation
 
-### Enterprise Observability
+### Extensible Architecture
 
-Provide centralized operational intelligence and monitoring dashboards.
+Designed for future integration with:
 
-### Knowledge Retention
-
-Continuously learn from historical incidents and resolutions.
+* Databricks
+* Airflow
+* AWS Glue
+* Great Expectations
+* MLflow
+* FastAPI
+* Streamlit
 
 ---
 
 # System Architecture
 
 ```text
-                        ┌─────────────────────┐
-                        │ Databricks Jobs     │
-                        │ Airflow DAGs        │
-                        │ AWS Glue Jobs       │
-                        └──────────┬──────────┘
-                                   │
-                                   ▼
+                     ┌────────────────────┐
+                     │ Workflow Failure   │
+                     └─────────┬──────────┘
+                               │
+                               ▼
 
-                      ┌───────────────────────────┐
-                      │ Event Collection Layer    │
-                      └──────────┬────────────────┘
-                                 │
-                                 ▼
+                    ┌─────────────────────┐
+                    │ Monitoring Agent    │
+                    └─────────┬───────────┘
+                              │
+                              ▼
 
-                     ┌────────────────────────────┐
-                     │ Agent Supervisor           │
-                     │ LangGraph Orchestrator     │
-                     └──────────┬─────────────────┘
-                                │
+                    ┌─────────────────────┐
+                    │ Vector Search Layer │
+                    │      (FAISS)        │
+                    └─────────┬───────────┘
+                              │
+                              ▼
 
-       ┌─────────────────────────────────────────────────┐
-       │                                                 │
-       ▼                                                 ▼
+                    ┌─────────────────────┐
+                    │ RCA Agent           │
+                    └─────────┬───────────┘
+                              │
+                              ▼
 
-┌────────────────┐                         ┌─────────────────┐
-│ Monitoring     │                         │ RCA Agent       │
-│ Agent          │                         │                 │
-└──────┬─────────┘                         └──────┬──────────┘
-       │                                          │
-       ▼                                          ▼
+                    ┌─────────────────────┐
+                    │ DQ Agent            │
+                    └─────────┬───────────┘
+                              │
+                              ▼
 
-┌────────────────┐                         ┌─────────────────┐
-│ DQ Agent       │                         │ Self-Healing    │
-│                │                         │ Agent           │
-└──────┬─────────┘                         └──────┬──────────┘
-       │                                          │
-       ▼                                          ▼
+                    ┌─────────────────────┐
+                    │ Healing Agent       │
+                    └─────────┬───────────┘
+                              │
+                              ▼
 
-                ┌─────────────────────────┐
-                │ Notification Agent      │
-                └─────────────────────────┘
+                    ┌─────────────────────┐
+                    │ Notification Agent  │
+                    └─────────┬───────────┘
+                              │
+                              ▼
 
-                                │
-                                ▼
-
-                 ┌────────────────────────┐
-                 │ Teams / Slack / Email  │
-                 └────────────────────────┘
+                    ┌─────────────────────┐
+                    │ SQLite Memory       │
+                    └─────────────────────┘
 ```
 
 ---
 
 # Agent Architecture
 
-## 1. Monitoring Agent
+## Monitoring Agent
 
 ### Responsibilities
 
-- Monitor workflow executions
-- Track SLA compliance
-- Detect failed jobs
-- Detect performance degradation
-- Trigger downstream agents
+* Detect workflow failures
+* Create incident records
+* Assign severity levels
+* Trigger downstream agents
 
 ### Inputs
 
-- Workflow Metadata
-- Job Execution Logs
-- Runtime Metrics
-- Infrastructure Metrics
+* Workflow Metadata
+* Job Status
+* Execution Information
 
-### Output
+### Outputs
 
-```json
-{
-  "incident_type": "PIPELINE_FAILURE",
-  "severity": "HIGH"
-}
-```
+* Incident Metadata
+* Severity Information
 
 ---
 
-## 2. Root Cause Analysis Agent
+## RCA Agent
 
 ### Responsibilities
 
-- Analyze logs
-- Analyze stack traces
-- Compare historical failures
-- Retrieve known incident patterns
-- Generate RCA reports
+* Analyze incoming failures
+* Retrieve semantically similar incidents
+* Recommend root causes
+* Suggest remediation actions
 
-### Example RCA Categories
+### Technologies
 
-- S3 Throttling
-- Memory Exhaustion
-- Schema Evolution Failure
-- Dependency Failure
-- Permission Error
-- Cluster Failure
+* FAISS
+* Sentence Transformers
+* Incident Knowledge Base
 
-### Output
+### Outputs
 
-```json
-{
-  "root_cause": "S3 Request Throttling",
-  "confidence": 0.94
-}
-```
+* Root Cause
+* Confidence Score
+* Recommended Resolution
 
 ---
 
-## 3. Data Quality Agent
+## Data Quality Agent
 
 ### Responsibilities
 
-Validate:
+* Validate downstream datasets
+* Execute quality checks
+* Detect anomalies
 
-- Completeness
-- Freshness
-- Accuracy
-- Consistency
-- Uniqueness
+### Future Integrations
 
-### Example Rules
-
-```yaml
-customer_id:
-  null_percentage: <1%
-
-sales_amount:
-  min_value: 0
-
-email:
-  uniqueness: true
-```
-
-### Frameworks
-
-- Great Expectations
-- Soda Core
+* Great Expectations
+* Soda Core
 
 ---
 
-## 4. Self-Healing Agent
+## Healing Agent
 
 ### Responsibilities
 
-Automatically execute recovery actions.
+* Recommend corrective actions
+* Execute remediation workflows (future)
+* Reduce manual intervention
 
 ### Example Actions
 
-#### Retry Failed Job
-
-```python
-retry_failed_job()
-```
-
-#### Scale Cluster
-
-```python
-increase_cluster_size()
-```
-
-#### Repair Delta Table
-
-```python
-repair_delta_table()
-```
-
-#### Restart Pipeline
-
-```python
-restart_pipeline()
-```
+* Retry Workflow
+* Increase Cluster Resources
+* Validate Permissions
+* Recreate Tables
+* Update Schemas
 
 ---
 
-## 5. Notification Agent
+## Notification Agent
 
 ### Responsibilities
 
-Generate:
+* Generate incident reports
+* Store incident history
+* Publish operational insights
 
-- Incident Reports
-- RCA Summaries
-- DQ Reports
-- Healing Reports
+### Future Integrations
 
-### Supported Channels
+* Slack
+* Microsoft Teams
+* Email
+* PagerDuty
 
-- Microsoft Teams
-- Slack
-- Email
-- PagerDuty
+---
+
+# Semantic Incident Retrieval Engine
+
+The platform utilizes semantic similarity search instead of keyword matching.
+
+### Workflow
+
+```text
+Incoming Error
+       │
+       ▼
+
+Sentence Transformer
+       │
+       ▼
+
+Embedding Generation
+       │
+       ▼
+
+FAISS Vector Search
+       │
+       ▼
+
+Similar Historical Incident
+       │
+       ▼
+
+Root Cause Recommendation
+```
+
+### Benefits
+
+* Semantic Understanding
+* Similarity-Based Retrieval
+* Knowledge Reuse
+* Reduced Investigation Time
+
+---
+
+# Persistent Incident Memory
+
+The platform maintains a persistent incident repository using SQLite.
+
+Every resolved incident is stored with:
+
+* Job Name
+* Error Message
+* Root Cause
+* Healing Action
+* Resolution Status
+
+This memory layer enables:
+
+* Historical Incident Tracking
+* Operational Analytics
+* Future Learning
+* Trend Analysis
 
 ---
 
 # Technology Stack
 
-## Data Engineering
+## Programming
 
-- Databricks
-- Apache Spark
-- PySpark
-- Delta Lake
-- Unity Catalog
+* Python 3.11
 
-## Agentic AI
+## Agent Framework
 
-- LangGraph
-- LangChain
-- MCP (Model Context Protocol)
-- OpenAI API
+* LangGraph
+
+## AI Components
+
+* Multi-Agent Workflows
+* Semantic Retrieval
+* Retrieval-Augmented RCA
 
 ## Vector Search
 
-- Databricks Vector Search
-- FAISS
+* FAISS
+* Sentence Transformers
 
-## Observability
+## Database
 
-- MLflow
-- Prometheus
-- Grafana
+* SQLite
 
-## Data Quality
+## Data Processing
 
-- Great Expectations
-- Soda Core
+* NumPy
 
-## APIs
+## Future Integrations
 
-- FastAPI
-
-## Deployment
-
-- Docker
-- GitHub Actions
-
-## Storage
-
-- Delta Tables
-- Object Storage (S3/ADLS)
+* Databricks
+* Apache Spark
+* Delta Lake
+* Great Expectations
+* MLflow
+* FastAPI
+* Streamlit
+* Docker
 
 ---
 
-# Repository Structure
+# Project Structure
 
 ```text
 enterprise-agentic-ai-operations/
@@ -323,162 +346,131 @@ enterprise-agentic-ai-operations/
 │   ├── healing_agent.py
 │   └── notification_agent.py
 │
-├── workflows/
-│   └── ops_graph.py
-│
-├── tools/
-│   ├── databricks_tool.py
-│   ├── logs_tool.py
-│   ├── dq_tool.py
-│   └── notification_tool.py
+├── graph/
+│   ├── state.py
+│   └── workflow.py
 │
 ├── vector_store/
-│   ├── embeddings.py
-│   └── retriever.py
+│   ├── build_index.py
+│   ├── search.py
+│   ├── faiss_index.bin
+│   └── metadata.pkl
 │
-├── monitoring/
-│   ├── metrics.py
-│   └── alerts.py
+├── database/
+│   ├── db.py
+│   └── incident_repository.py
 │
-├── api/
-│   └── app.py
+├── scripts/
+│   └── init_db.py
 │
-├── dashboards/
-│
-├── configs/
+├── data/
+│   └── incidents.json
 │
 ├── tests/
 │
 ├── docs/
 │
-├── docker/
+├── config/
 │
-├── notebooks/
+├── logs/
 │
-├── data/
+├── main.py
+│
+├── requirements.txt
 │
 └── README.md
 ```
 
 ---
 
-# Incident Processing Flow
-
-## Step 1: Failure Detection
-
-Example:
+# Current Workflow
 
 ```text
-Databricks Workflow Failed
+Workflow Failure
+        │
+        ▼
+
+Monitoring Agent
+        │
+        ▼
+
+Semantic Incident Retrieval
+        │
+        ▼
+
+Root Cause Analysis
+        │
+        ▼
+
+Data Quality Validation
+        │
+        ▼
+
+Healing Recommendation
+        │
+        ▼
+
+Notification
+        │
+        ▼
+
+Incident Memory Storage
 ```
 
 ---
 
-## Step 2: Incident Creation
+# Current Status
 
-Monitoring Agent generates incident metadata.
+## Completed
 
-```json
-{
-  "job_id": "123",
-  "status": "FAILED"
-}
-```
-
----
-
-## Step 3: Root Cause Investigation
-
-RCA Agent analyzes:
-
-- Execution logs
-- Stack traces
-- Historical incidents
-- Infrastructure metrics
+* [x] LangGraph Multi-Agent Workflow
+* [x] Monitoring Agent
+* [x] RCA Agent
+* [x] DQ Agent
+* [x] Healing Agent
+* [x] Notification Agent
+* [x] FAISS Vector Search
+* [x] Semantic Incident Retrieval
+* [x] SQLite Incident Memory
+* [x] Historical Incident Storage
 
 ---
 
-## Step 4: Data Quality Validation
+## In Progress
 
-DQ Agent executes validation checks.
-
-```text
-Running completeness and freshness checks...
-```
-
----
-
-## Step 5: Automated Remediation
-
-Self-Healing Agent executes corrective actions.
-
-```text
-Restarting workflow...
-```
+* [ ] FastAPI Service Layer
+* [ ] Swagger Documentation
+* [ ] Incident Analytics Dashboard
+* [ ] Self-Healing Engine
+* [ ] Automated Remediation Workflows
 
 ---
 
-## Step 6: Incident Resolution Notification
+## Planned
 
-Notification Agent sends report.
-
-```text
-Incident Resolved Successfully
-```
-
----
-
-# Future Enhancements
-
-## Multi-Agent Collaboration
-
-Additional agents:
-
-- Planner Agent
-- Executor Agent
-- Verifier Agent
+* [ ] Databricks Integration
+* [ ] Apache Spark Integration
+* [ ] Great Expectations Integration
+* [ ] MLflow Observability
+* [ ] Streamlit Dashboard
+* [ ] Docker Deployment
+* [ ] RAG-powered Incident Intelligence
+* [ ] Multi-Agent Collaboration
+* [ ] Predictive Failure Detection
 
 ---
 
-## Predictive Failure Detection
+# Future Vision
 
-Predict failures before occurrence using historical telemetry.
+The long-term goal is to evolve this project into a fully autonomous AI Operations Platform capable of:
 
----
-
-## LLM Fine-Tuning
-
-Fine-tune models using historical incident and remediation data.
-
----
-
-## Reinforcement Learning
-
-Optimize remediation decisions based on success rates.
-
----
-
-## Enterprise Knowledge Graph
-
-Create relationships between:
-
-- Pipelines
-- Datasets
-- Teams
-- Incidents
-- Infrastructure Components
-
----
-
-# Expected Outcomes
-
-| Metric | Improvement |
-|----------|------------|
-| Manual Investigation Effort | 70% Reduction |
-| Incident Resolution Time | 60% Reduction |
-| Pipeline Downtime | 40% Reduction |
-| SLA Violations | 35% Reduction |
-| Operational Cost | 25% Reduction |
+* Monitoring Enterprise Pipelines
+* Diagnosing Failures
+* Learning from Historical Incidents
+* Recommending Resolutions
+* Executing Self-Healing Actions
+* Reducing Operational Costs
+* Improving Reliability
 
 ---
 
@@ -486,36 +478,37 @@ Create relationships between:
 
 This project demonstrates expertise in:
 
-- Agentic AI
-- LangGraph
-- LangChain
-- MCP
-- Databricks
-- Delta Lake
-- Unity Catalog
-- Apache Spark
-- Data Engineering
-- LLM Applications
-- RAG Systems
-- Vector Search
-- Observability
-- MLOps
-- LLMOps
-- Platform Engineering
-- Distributed Systems
-- Enterprise Architecture
+* Agentic AI
+* Multi-Agent Systems
+* LangGraph
+* Vector Databases
+* FAISS
+* Semantic Search
+* Retrieval-Augmented Systems
+* Root Cause Analysis
+* Incident Management
+* Data Engineering
+* Platform Engineering
+* Workflow Orchestration
+* Knowledge Retrieval
+* Persistent Memory Systems
+* Enterprise Architecture
 
 ---
 
 # Target Roles
 
-- AI Engineer
-- GenAI Engineer
-- Agentic AI Engineer
-- Applied AI Engineer
-- Data Engineer
-- AI & Data Engineer
-- Machine Learning Engineer
-- Platform AI Engineer
+* AI Engineer
+* GenAI Engineer
+* Agentic AI Engineer
+* Applied AI Engineer
+* Data Engineer
+* AI & Data Engineer
+* Platform AI Engineer
+* Machine Learning Engineer
 
 ---
+
+# License
+
+This project is licensed under the MIT License.
