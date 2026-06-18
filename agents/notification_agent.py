@@ -1,3 +1,5 @@
+from database.incident_repository import save_incident
+
 def notification_agent(state):
 
     state["final_status"] = "RESOLVED"
@@ -12,5 +14,5 @@ def notification_agent(state):
     print(f"Healing Action  : {state['healing_action']}")
     print(f"Final Status    : {state['final_status']}")
     print("=" * 60)
-
+    save_incident(state)
     return state
